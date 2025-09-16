@@ -14,7 +14,7 @@ class TestJSONSaver(unittest.TestCase):
         """
         Setup performed before each test. Uses a temporary file to store test data.
         """
-        self.test_path: str = 'test_vacancies.json'
+        self.test_path: str = "test_vacancies.json"
         self.json_saver = JSONSaver(path=self.test_path)
 
     def tearDown(self) -> None:
@@ -39,12 +39,22 @@ class TestJSONSaver(unittest.TestCase):
         Make sure that the data is saved and loaded correctly.
         """
         vacancy_dicts: List[Dict] = [
-            {"vacancy_id": "1", "name": "Developer", "url": "http://example.com",
-             "salary": {"from": 50000, "to": 70000, "currency": "USD", "gross": False}, "description": "Job desc 1",
-             "area": "Area 1"},
-            {"vacancy_id": "2", "name": "Tester", "url": "http://example.com",
-             "salary": {"from": 40000, "to": 60000, "currency": "USD", "gross": False}, "description": "Job desc 2",
-             "area": "Area 2"}
+            {
+                "vacancy_id": "1",
+                "name": "Developer",
+                "url": "http://example.com",
+                "salary": {"from": 50000, "to": 70000, "currency": "USD", "gross": False},
+                "description": "Job desc 1",
+                "area": "Area 1",
+            },
+            {
+                "vacancy_id": "2",
+                "name": "Tester",
+                "url": "http://example.com",
+                "salary": {"from": 40000, "to": 60000, "currency": "USD", "gross": False},
+                "description": "Job desc 2",
+                "area": "Area 2",
+            },
         ]
         self.json_saver.save_vacancies(vacancy_dicts)
 
@@ -59,9 +69,14 @@ class TestJSONSaver(unittest.TestCase):
         Checks that the delete_vacancies method clears the file data.
         """
         vacancy_dicts: List[Dict] = [
-            {"vacancy_id": "1", "name": "Developer", "url": "http://example.com",
-             "salary": {"from": 50000, "to": 70000, "currency": "USD", "gross": False}, "description": "Job desc 1",
-             "area": "Area 1"}
+            {
+                "vacancy_id": "1",
+                "name": "Developer",
+                "url": "http://example.com",
+                "salary": {"from": 50000, "to": 70000, "currency": "USD", "gross": False},
+                "description": "Job desc 1",
+                "area": "Area 1",
+            }
         ]
         self.json_saver.save_vacancies(vacancy_dicts)
         self.json_saver.delete_vacancies()  # Delete data
@@ -72,5 +87,5 @@ class TestJSONSaver(unittest.TestCase):
         self.assertEqual(data, "", "The file should be empty after deleting the contents.")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

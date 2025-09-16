@@ -1,5 +1,5 @@
 import requests
-from typing import List, Dict
+from typing import List, Dict, Any
 from src.abstract_classes import AbstractAPIHH
 from requests.exceptions import RequestException
 
@@ -15,7 +15,7 @@ class HH(AbstractAPIHH):
         Initialize the HH class.
         """
         self.__url: str = "https://api.hh.ru/vacancies"
-        self.__params: Dict[str, any] = {"text": "", "per_page": 50, "page": 0}
+        self.__params: Dict[str, Any] = {"text": "", "per_page": 50, "page": 0}
 
     def _connect(self) -> Dict:
         """
@@ -47,7 +47,14 @@ class HH(AbstractAPIHH):
         """
         all_vacancies: List[Dict] = []
         for vacancy in vacancies:
-            all_vacancies.append({"vacancy_id": vacancy["id"], "name": vacancy["name"],
-                                  "url": vacancy["url"], "salary": vacancy["salary"],
-                                  "description": vacancy["snippet"]["requirement"], "area": vacancy["area"]["name"]})
+            all_vacancies.append(
+                {
+                    "vacancy_id": vacancy["id"],
+                    "name": vacancy["name"],
+                    "url": vacancy["url"],
+                    "salary": vacancy["salary"],
+                    "description": vacancy["snippet"]["requirement"],
+                    "area": vacancy["area"]["name"],
+                }
+            )
         return all_vacancies

@@ -8,15 +8,13 @@ class TestUserInteraction(unittest.TestCase):
     Test class for checking user interaction with the user_interaction function.
     """
 
-    @patch('builtins.input', side_effect=[
-        'developer',  # Search query
-        '6'  # Exit option
-    ])
-    @patch('builtins.print')
-    @patch('src.interaction.HH')
-    @patch('src.interaction.JSONSaver')
-    def test_interaction_exit(self, MockJSONSaver: MagicMock, MockHH: MagicMock, mock_print: MagicMock,
-                              mock_input: MagicMock) -> None:
+    @patch("builtins.input", side_effect=["developer", "6"])  # Search query  # Exit option
+    @patch("builtins.print")
+    @patch("src.interaction.HH")
+    @patch("src.interaction.JSONSaver")
+    def test_interaction_exit(
+        self, MockJSONSaver: MagicMock, MockHH: MagicMock, mock_print: MagicMock, mock_input: MagicMock
+    ) -> None:
         """
         Tests the scenario where the user enters a search query and then exits the program.
         """
@@ -25,8 +23,14 @@ class TestUserInteraction(unittest.TestCase):
         mock_json_saver_instance = MockJSONSaver.return_value
 
         mock_hh_instance.load_vacancies.return_value = [
-            {"vacancy_id": "1", "name": "Developer", "url": "http://example.com",
-             "salary": {"from": 50000, "to": 70000, "currency": "USD"}, "description": "Requirements", "area": "City 1"}
+            {
+                "vacancy_id": "1",
+                "name": "Developer",
+                "url": "http://example.com",
+                "salary": {"from": 50000, "to": 70000, "currency": "USD"},
+                "description": "Requirements",
+                "area": "City 1",
+            }
         ]
 
         mock_json_saver_instance.save_vacancies.return_value = None
@@ -42,5 +46,5 @@ class TestUserInteraction(unittest.TestCase):
         mock_print.assert_any_call("Exit")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

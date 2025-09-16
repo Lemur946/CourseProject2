@@ -42,9 +42,7 @@ def user_interaction() -> None:
                 # Display top N vacancies by salary
                 N: int = int(input("Enter number N for top N vacancies by salary:"))
                 sorted_vacancies = sorted(
-                    vacancies,
-                    key=lambda x: (x.get("salary") or {}).get("from", 0) or 0,
-                    reverse=True
+                    vacancies, key=lambda x: (x.get("salary") or {}).get("from", 0) or 0, reverse=True
                 )
                 top_vacancies = sorted_vacancies[:N]
                 if top_vacancies:

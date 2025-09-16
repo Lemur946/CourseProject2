@@ -12,33 +12,33 @@ class TestVacancy(unittest.TestCase):
         Tests the correct initialization of the Vacancy object with full salary information.
         """
         vacancy = Vacancy(
-            vacancy_id='123',
-            name='Developer',
-            description='Great job!',
-            url='http://example.com',
-            salary={'from': 50000, 'to': 70000},
-            area='New York'
+            vacancy_id="123",
+            name="Developer",
+            description="Great job!",
+            url="http://example.com",
+            salary={"from": 50000, "to": 70000},
+            area="New York",
         )
         # Checking if attributes are initialized correctly
-        self.assertEqual(vacancy.vacancy_id, '123')
-        self.assertEqual(vacancy.name, 'Developer')
-        self.assertEqual(vacancy.description, 'Great job!')
-        self.assertEqual(vacancy.url, 'http://example.com')
+        self.assertEqual(vacancy.vacancy_id, "123")
+        self.assertEqual(vacancy.name, "Developer")
+        self.assertEqual(vacancy.description, "Great job!")
+        self.assertEqual(vacancy.url, "http://example.com")
         self.assertEqual(vacancy.salary_from, 50000)
         self.assertEqual(vacancy.salary_to, 70000)
-        self.assertEqual(vacancy.area, 'New York')
+        self.assertEqual(vacancy.area, "New York")
 
     def test_salary_validation_none(self) -> None:
         """
         Tests salary validation functionality when none is provided.
         """
         vacancy_no_salary = Vacancy(
-            vacancy_id='124',
-            name='Tester',
-            description='Testing job',
-            url='http://example.com',
+            vacancy_id="124",
+            name="Tester",
+            description="Testing job",
+            url="http://example.com",
             salary=None,
-            area='Los Angeles'
+            area="Los Angeles",
         )
 
         self.assertEqual(vacancy_no_salary.salary_from, 0)
@@ -49,12 +49,12 @@ class TestVacancy(unittest.TestCase):
         Tests salary validation functionality when partial salary is provided.
         """
         vacancy_partial_salary = Vacancy(
-            vacancy_id='125',
-            name='Designer',
-            description='Creative job',
-            url='http://example.com',
-            salary={'from': 60000},
-            area='San Francisco'
+            vacancy_id="125",
+            name="Designer",
+            description="Creative job",
+            url="http://example.com",
+            salary={"from": 60000},
+            area="San Francisco",
         )
 
         self.assertEqual(vacancy_partial_salary.salary_from, 60000)
@@ -65,20 +65,20 @@ class TestVacancy(unittest.TestCase):
         Tests lt operator functionality.
         """
         vacancy1 = Vacancy(
-            vacancy_id='123',
-            name='Developer',
-            description='Great job!',
-            url='http://example.com',
-            salary={'from': 40000, 'to': 70000},
-            area='New York'
+            vacancy_id="123",
+            name="Developer",
+            description="Great job!",
+            url="http://example.com",
+            salary={"from": 40000, "to": 70000},
+            area="New York",
         )
         vacancy2 = Vacancy(
-            vacancy_id='124',
-            name='Tester',
-            description='Another job',
-            url='http://example.com',
-            salary={'from': 50000, 'to': 50000},
-            area='Los Angeles'
+            vacancy_id="124",
+            name="Tester",
+            description="Another job",
+            url="http://example.com",
+            salary={"from": 50000, "to": 50000},
+            area="Los Angeles",
         )
 
         self.assertTrue(vacancy1 < vacancy2)
@@ -88,12 +88,12 @@ class TestVacancy(unittest.TestCase):
         Tests the string representation of the Vacancy object.
         """
         vacancy = Vacancy(
-            vacancy_id='123',
-            name='Developer',
-            description='Great job!',
-            url='http://example.com',
-            salary={'from': 50000, 'to': 70000},
-            area='New York'
+            vacancy_id="123",
+            name="Developer",
+            description="Great job!",
+            url="http://example.com",
+            salary={"from": 50000, "to": 70000},
+            area="New York",
         )
 
         expected_string = (
@@ -108,5 +108,5 @@ class TestVacancy(unittest.TestCase):
         self.assertEqual(str(vacancy), expected_string)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

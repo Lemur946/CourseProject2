@@ -19,7 +19,7 @@ class TestFilters(unittest.TestCase):
                 "url": "http://example.com",
                 "salary": {"from": 50000, "to": 70000, "currency": "USD"},
                 "description": "Python developer",
-                "area": "New York"
+                "area": "New York",
             },
             {
                 "id": "2",
@@ -27,7 +27,7 @@ class TestFilters(unittest.TestCase):
                 "url": "http://example.com",
                 "salary": {"from": 40000, "to": 60000, "currency": "USD"},
                 "description": "Graphic designer",
-                "area": "Los Angeles"
+                "area": "Los Angeles",
             },
             {
                 "id": "3",
@@ -35,8 +35,8 @@ class TestFilters(unittest.TestCase):
                 "url": "http://example.com",
                 "salary": None,
                 "description": "Team manager",
-                "area": "New York"
-            }
+                "area": "New York",
+            },
         ]
 
     def test_filter_by_salary_range(self) -> None:
@@ -58,7 +58,7 @@ class TestFilters(unittest.TestCase):
         # Case where keyword matches in description
         filtered_vacancies = filter_by_keyword(self.vacancies, "Python")
         self.assertEqual(len(filtered_vacancies), 1)
-        self.assertEqual(filtered_vacancies[0]['name'], "Developer")
+        self.assertEqual(filtered_vacancies[0]["name"], "Developer")
 
         # Case with no matching keyword
         filtered_vacancies = filter_by_keyword(self.vacancies, "Nonexistent")
@@ -77,5 +77,5 @@ class TestFilters(unittest.TestCase):
         self.assertEqual(len(filtered_vacancies), 0)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

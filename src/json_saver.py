@@ -1,5 +1,5 @@
 import json
-from typing import List
+from typing import List, Any
 from src.abstract_classes import JSONABC
 from src.vacancy import Vacancy
 
@@ -16,15 +16,16 @@ class JSONSaver(JSONABC):
         """
         self.__path: str = path
 
-    def get_vacancies(self) -> list[Vacancy]:
+    def get_vacancies(self) -> list[dict[str, Any]]:
         """
         Retrieve the list of vacancies from the JSON file.
         """
         try:
             with open(self.__path, "r", encoding="utf-8") as f:
                 data = json.load(f)
-            vacancies: List[Vacancy] = [Vacancy(**vacancy) for vacancy in
-                                        data]  # Convert each dictionary into a Vacancy object
+            vacancies: List[Vacancy] = [
+                Vacancy(**vacancy) for vacancy in data
+            ]  # Convert each dictionary into a Vacancy object
         except FileNotFoundError:
             vacancies = []  # Returns an empty list if the file is not found
         return vacancies
@@ -34,8 +35,9 @@ class JSONSaver(JSONABC):
         Save the list of vacancies to the JSON file.
         """
         with open(self.__path, "w", encoding="utf-8") as f:
-            json.dump(vacancies, f, ensure_ascii=False,
-                      indent=4)  # Writes JSON data to a file with indents for readability
+            json.dump(
+                vacancies, f, ensure_ascii=False, indent=4
+            )  # Writes JSON data to a file with indents for readability
 
     def delete_vacancies(self) -> None:
         """Delete the list of vacancies from the JSON file."""
