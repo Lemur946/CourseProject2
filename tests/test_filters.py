@@ -1,11 +1,18 @@
 import unittest
 from src.filters import filter_by_salary_range, filter_by_keyword, filter_by_city
+from typing import List, Dict, Any
 
 
 class TestFilters(unittest.TestCase):
+    """
+    Test class for testing job filtering functions.
+    """
 
-    def setUp(self):
-        self.vacancies = [
+    def setUp(self) -> None:
+        """
+        Preparing job posting data to be used in tests.
+        """
+        self.vacancies: List[Dict[str, Any]] = [
             {
                 "id": "1",
                 "name": "Developer",
@@ -32,7 +39,10 @@ class TestFilters(unittest.TestCase):
             }
         ]
 
-    def test_filter_by_salary_range(self):
+    def test_filter_by_salary_range(self) -> None:
+        """
+        Tests filtering vacancies by a specified salary range.
+        """
         # Case with specified salary range
         filtered_vacancies = filter_by_salary_range(self.vacancies, 45000, 65000)
         self.assertEqual(len(filtered_vacancies), 1)
@@ -41,7 +51,10 @@ class TestFilters(unittest.TestCase):
         filtered_vacancies = filter_by_salary_range(self.vacancies, 80000, 100000)
         self.assertEqual(len(filtered_vacancies), 0)
 
-    def test_filter_by_keyword(self):
+    def test_filter_by_keyword(self) -> None:
+        """
+        Tests filtering vacancies by a specified keyword.
+        """
         # Case where keyword matches in description
         filtered_vacancies = filter_by_keyword(self.vacancies, "Python")
         self.assertEqual(len(filtered_vacancies), 1)
@@ -51,7 +64,10 @@ class TestFilters(unittest.TestCase):
         filtered_vacancies = filter_by_keyword(self.vacancies, "Nonexistent")
         self.assertEqual(len(filtered_vacancies), 0)
 
-    def test_filter_by_city(self):
+    def test_filter_by_city(self) -> None:
+        """
+        Tests filtering vacancies by a specified city.
+        """
         # Case with city matching
         filtered_vacancies = filter_by_city(self.vacancies, "New York")
         self.assertEqual(len(filtered_vacancies), 2)

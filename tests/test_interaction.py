@@ -1,19 +1,26 @@
 import unittest
 from unittest.mock import patch, MagicMock
-from io import StringIO
 from src.interaction import user_interaction
 
 
 class TestUserInteraction(unittest.TestCase):
+    """
+    Test class for checking user interaction with the user_interaction function.
+    """
+
     @patch('builtins.input', side_effect=[
-        'developer',  # Поисковый запрос
-        '6'  # Опция выхода
+        'developer',  # Search query
+        '6'  # Exit option
     ])
     @patch('builtins.print')
     @patch('src.interaction.HH')
     @patch('src.interaction.JSONSaver')
-    def test_interaction_exit(self, MockJSONSaver, MockHH, mock_print, mock_input):
-        # Настройка моков
+    def test_interaction_exit(self, MockJSONSaver: MagicMock, MockHH: MagicMock, mock_print: MagicMock,
+                              mock_input: MagicMock) -> None:
+        """
+        Tests the scenario where the user enters a search query and then exits the program.
+        """
+        # Setting up mocks
         mock_hh_instance = MockHH.return_value
         mock_json_saver_instance = MockJSONSaver.return_value
 
@@ -24,15 +31,15 @@ class TestUserInteraction(unittest.TestCase):
 
         mock_json_saver_instance.save_vacancies.return_value = None
 
-        # Запуск тестируемого кода
+        # Run the code under test
         user_interaction()
 
-        # Проверка правильной последовательности вызовов
-        mock_input.assert_any_call("Введите поисковый запрос для вакансий: ")
-        mock_print.assert_any_call("Вас приветствует программа поиска вакансий!")
-        mock_print.assert_any_call("Вакансии по запросу 'developer' сохранены в файле.")
-        mock_input.assert_any_call("Введите номер опции: ")
-        mock_print.assert_any_call("Выход")
+        # Check the correct call sequence
+        mock_input.assert_any_call("Enter a search query for vacancies: ")
+        mock_print.assert_any_call("Welcome to the job search program!")
+        mock_print.assert_any_call("Jobs for the query 'developer' have been saved in the file.")
+        mock_input.assert_any_call("Enter the option number: ")
+        mock_print.assert_any_call("Exit")
 
 
 if __name__ == '__main__':
