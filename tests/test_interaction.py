@@ -39,10 +39,10 @@ class TestUserInteraction(unittest.TestCase):
         user_interaction()
 
         # Check the correct call sequence
-        mock_input.assert_any_call("Enter a search query for vacancies: ")
+        mock_input.assert_any_call("Enter your search query for vacancies: ")
         mock_print.assert_any_call("Welcome to the job search program!")
-        mock_print.assert_any_call("Jobs for the query 'developer' have been saved in the file.")
-        mock_input.assert_any_call("Enter the option number: ")
+        mock_print.assert_any_call("Jobs matching the query 'developer' have been saved to file.")
+        mock_input.assert_any_call("Enter option number: ")
         mock_print.assert_any_call("Exit")
 
 
